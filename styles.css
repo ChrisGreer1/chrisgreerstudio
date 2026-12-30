@@ -196,6 +196,80 @@ h3 { font-size: 1.25rem; }
   font-size: 0.9rem;
 }
 
+/* Card links */
+.card-link {
+  display: inline-block;
+  margin-top: 0.75rem;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.card-link:hover { text-decoration: underline; }
+
+/* Project pages */
+.project {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 4rem;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 2rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.back:hover { color: var(--ink); }
+
+.project h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); }
+
+.project h2 {
+  font-size: 1.6rem;
+  margin-top: 2.5rem;
+}
+
+.project-meta {
+  color: var(--muted);
+  margin-top: -0.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.lead {
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+.team {
+  padding-left: 1.2rem;
+}
+
+.team li { margin-bottom: 0.5rem; }
+
+.media-frame {
+  aspect-ratio: 4 / 3;
+  background: var(--panel);
+  border: 1px dashed #cfcac0;
+  border-radius: 4px;
+  margin: 1.5rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.media-frame.wide { aspect-ratio: 16 / 9; }
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.gallery .media-frame { margin: 0; }
+
 /* Small screens */
 @media (max-width: 640px) {
   .author { grid-template-columns: 1fr; }
