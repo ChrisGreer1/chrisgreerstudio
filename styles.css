@@ -292,3 +292,6 @@ h3 { font-size: 1.25rem; }
 .newsletter-thumb { aspect-ratio: 1 / 1; width: 100%; object-fit: cover; background: #e6e6e6; }
 .newsletter-card h3 { margin-top: 0; }
 @media (max-width: 640px) { .newsletter-card { grid-template-columns: 1fr; } }
+
+/* Slow Dance cover: show the full 4:5 book cover */
+.slow-dance-thumb { aspect-ratio: 4 / 5; width: 100%; object-fit: cover; }
