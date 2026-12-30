@@ -120,7 +120,10 @@ h3 { font-size: 1.25rem; }
 }
 
 .card-image {
+  display: block;
+  width: 100%;
   aspect-ratio: 4 / 3;
+  object-fit: cover;
   background: var(--panel);
   border: 1px dashed #cfcac0;
   border-radius: 4px;
