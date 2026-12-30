@@ -298,3 +298,15 @@ h3 { font-size: 1.25rem; }
 
 /* Slow Dance page cover */
 .book-cover { display: block; width: 100%; max-width: 420px; aspect-ratio: 4 / 5; object-fit: cover; margin: 0 0 2.5rem; }
+
+/* Slow Dance excerpts: swipeable pages, like an Instagram carousel */
+.excerpt { margin: 2.5rem 0 3.5rem; }
+.excerpt h3 { font-size: 1.15rem; margin: 0 0 .75rem; }
+.carousel { max-width: 460px; }
+.carousel .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.carousel .track::-webkit-scrollbar { display: none; }
+.carousel .page { flex: 0 0 100%; margin: 0; scroll-snap-align: center; }
+.carousel .page img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: #ececec; }
+.carousel-bar { display: flex; align-items: center; justify-content: space-between; padding: .6rem 0 0; font-size: .9rem; }
+.carousel-bar button { background: none; border: 1px solid currentColor; font: inherit; width: 2.25rem; height: 2.25rem; cursor: pointer; }
+.carousel-bar .counter { opacity: .7; }

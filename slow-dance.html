@@ -34,7 +34,59 @@
     <p>Told in reflective prose and illustrated with black-and-white photographs taken along the way, the book is part travelogue, part meditation on healing and impermanence. An invitation to recognize each of our own slow dances with and through the earth.</p>
 
     <h2>Excerpts</h2>
-    <p>Excerpts coming soon.</p>
+
+    <section class="excerpt" aria-label="Excerpt 1">
+      <h3>Excerpt 1</h3>
+      <div class="carousel" data-carousel>
+        <div class="track" tabindex="0">
+          <figure class="page"><img src="images/excerpts/excerpt1-01.jpg" alt="Slow Dance excerpt 1, page 1" loading="lazy"></figure>
+          <figure class="page"><img src="images/excerpts/excerpt1-02.jpg" alt="Slow Dance excerpt 1, page 2" loading="lazy"></figure>
+          <figure class="page"><img src="images/excerpts/excerpt1-03.jpg" alt="Slow Dance excerpt 1, page 3" loading="lazy"></figure>
+          <figure class="page"><img src="images/excerpts/excerpt1-04.jpg" alt="Slow Dance excerpt 1, page 4" loading="lazy"></figure>
+          <figure class="page"><img src="images/excerpts/excerpt1-05.jpg" alt="Slow Dance excerpt 1, page 5" loading="lazy"></figure>
+          <figure class="page"><img src="images/excerpts/excerpt1-06.jpg" alt="Slow Dance excerpt 1, page 6" loading="lazy"></figure>
+        </div>
+        <div class="carousel-bar">
+          <button type="button" class="prev" aria-label="Previous page">&larr;</button>
+          <span class="counter" aria-live="polite">1 / 6</span>
+          <button type="button" class="next" aria-label="Next page">&rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="excerpt" aria-label="Excerpt 2">
+      <h3>Excerpt 2</h3>
+      <div class="carousel" data-carousel>
+        <div class="track" tabindex="0">
+          <figure class="page"><img src="images/excerpts/excerpt2-01.jpg" alt="Slow Dance excerpt 2, page 1" loading="lazy"></figure>
+          <figure class="page"><img src="images/excerpts/excerpt2-02.jpg" alt="Slow Dance excerpt 2, page 2" loading="lazy"></figure>
+          <figure class="page"><img src="images/excerpts/excerpt2-03.jpg" alt="Slow Dance excerpt 2, page 3" loading="lazy"></figure>
+          <figure class="page"><img src="images/excerpts/excerpt2-04.jpg" alt="Slow Dance excerpt 2, page 4" loading="lazy"></figure>
+          <figure class="page"><img src="images/excerpts/excerpt2-05.jpg" alt="Slow Dance excerpt 2, page 5" loading="lazy"></figure>
+        </div>
+        <div class="carousel-bar">
+          <button type="button" class="prev" aria-label="Previous page">&larr;</button>
+          <span class="counter" aria-live="polite">1 / 5</span>
+          <button type="button" class="next" aria-label="Next page">&rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="excerpt" aria-label="Excerpt 3">
+      <h3>Excerpt 3</h3>
+      <div class="carousel" data-carousel>
+        <div class="track" tabindex="0">
+          <figure class="page"><img src="images/excerpts/excerpt3-01.jpg" alt="Slow Dance excerpt 3, page 1" loading="lazy"></figure>
+          <figure class="page"><img src="images/excerpts/excerpt3-02.jpg" alt="Slow Dance excerpt 3, page 2" loading="lazy"></figure>
+          <figure class="page"><img src="images/excerpts/excerpt3-03.jpg" alt="Slow Dance excerpt 3, page 3" loading="lazy"></figure>
+        </div>
+        <div class="carousel-bar">
+          <button type="button" class="prev" aria-label="Previous page">&larr;</button>
+          <span class="counter" aria-live="polite">1 / 3</span>
+          <button type="button" class="next" aria-label="Next page">&rarr;</button>
+        </div>
+      </div>
+    </section>
 
     <h2>Where to buy</h2>
     <p><a href="https://a.co/d/01CYFWpK" class="button">Buy on Amazon</a></p>
@@ -43,6 +95,26 @@
   <footer class="site-footer">
     <p><a href="index.html#work">Back to all work</a> &middot; &copy; 2026 Chris Greer</p>
   </footer>
+
+
+  <script>
+    document.querySelectorAll('[data-carousel]').forEach(function (c) {
+      var track = c.querySelector('.track');
+      var pages = track.querySelectorAll('.page');
+      var counter = c.querySelector('.counter');
+      function current() { return Math.round(track.scrollLeft / track.clientWidth); }
+      function go(i) { track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' }); }
+      track.addEventListener('scroll', function () {
+        counter.textContent = (current() + 1) + ' / ' + pages.length;
+      }, { passive: true });
+      c.querySelector('.prev').addEventListener('click', function () { go(Math.max(0, current() - 1)); });
+      c.querySelector('.next').addEventListener('click', function () { go(Math.min(pages.length - 1, current() + 1)); });
+      track.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') { go(Math.min(pages.length - 1, current() + 1)); }
+        if (e.key === 'ArrowLeft') { go(Math.max(0, current() - 1)); }
+      });
+    });
+  </script>
 
 </body>
 </html>
