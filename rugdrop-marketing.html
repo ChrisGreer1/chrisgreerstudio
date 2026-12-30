@@ -3,11 +3,68 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RugDrop, Inc. Marketing 2024 | Chris Greer</title>
+  <title>RugDrop, Inc. Marketing | Chris Greer</title>
   <meta name="description" content="RugDrop, Inc. marketing campaign assets for the 001 Collection, March 2024.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    :root {
+      --rd-cream: #EFEFE5;
+      --rd-mint: #D0E2BC;
+      --rd-sage: #6E9E65;
+      --rd-ink: #041701;
+      --rd-display: 'Bricolage Grotesque', Georgia, serif;
+      --rd-body: 'DM Sans', system-ui, sans-serif;
+    }
+    .rd-page { background: var(--rd-cream); color: var(--rd-ink); font-family: var(--rd-body); overflow-x: hidden; }
+    .rd-page .site-header { background: var(--rd-cream); }
+    .rd { max-width: 1400px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px) 80px; }
+
+    .back { display: inline-block; margin: 28px 0 0; font-weight: 700; color: var(--rd-ink); text-decoration: none; border-bottom: 3px solid var(--rd-sage); padding-bottom: 2px; }
+    .eyebrow { font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.8rem; color: var(--rd-sage); margin: 48px 0 16px; }
+    .rd-title { font-family: var(--rd-body); font-weight: 500; color: var(--rd-sage); font-size: clamp(1.7rem, 3vw, 2.6rem); line-height: 1.25; letter-spacing: -0.01em; max-width: 26ch; margin: 0 0 12px; }
+    .rd-title strong { color: var(--rd-ink); font-weight: 700; }
+    .lead { font-size: clamp(1.05rem, 1.2vw, 1.2rem); line-height: 1.6; max-width: 62ch; margin: 0 0 40px; }
+
+    .frame { border: 3px solid var(--rd-ink); border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 12px 12px 0 var(--rd-ink); margin: 0 0 72px; }
+    .frame img { display: block; width: 100%; height: auto; }
+
+    .section-title { font-family: var(--rd-display); font-weight: 600; color: var(--rd-sage); font-size: clamp(1.8rem, 3vw, 2.6rem); text-align: center; margin: 96px 0 32px; letter-spacing: -0.01em; }
+
+    .grid { display: grid; gap: 20px; margin-bottom: 24px; }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .tile { border: 3px solid var(--rd-ink); border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 8px 8px 0 var(--rd-ink); }
+    .tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .tall { aspect-ratio: 3 / 4; }
+    .square { aspect-ratio: 1 / 1; }
+    .portrait { aspect-ratio: 3 / 4; }
+    .mixed { aspect-ratio: 4 / 5; }
+
+    .bleed { margin: 0 calc(50% - 50vw); width: 100vw; background: var(--rd-sage); border-block: 3px solid var(--rd-ink); }
+    .bleed img { display: block; width: 100%; height: auto; max-height: 92vh; object-fit: cover; }
+
+    .founders { display: grid; gap: 28px; margin-top: 24px; }
+    .founders .tile { box-shadow: 10px 10px 0 var(--rd-ink); }
+    .founders .tile img { width: 100%; height: auto; }
+
+    .credits { text-align: center; color: var(--rd-sage); margin-top: 96px; }
+    .credits p { font-family: var(--rd-display); font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 600; margin: 0 0 8px; max-width: none; }
+
+    .rd-footer { text-align: center; padding: 56px 0 24px; }
+    .rd-footer a { font-family: var(--rd-display); font-weight: 800; font-size: 1.4rem; color: var(--rd-ink); text-decoration: none; border-bottom: 4px solid var(--rd-mint); }
+
+    @media (max-width: 800px) {
+      .grid-3 { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .tile { box-shadow: 6px 6px 0 var(--rd-ink); }
+      .frame { box-shadow: 6px 6px 0 var(--rd-ink); }
+    }
+  </style>
 </head>
-<body>
+<body class="rd-page">
 
   <header class="site-header">
     <a href="index.html" class="logo">Chris Greer</a>
@@ -19,36 +76,76 @@
     </nav>
   </header>
 
-  <main class="project">
+  <main class="rd">
     <a href="index.html#work" class="back">&larr; Back to all work</a>
 
-    <h1>RugDrop, Inc. Marketing</h1>
-    <p class="project-meta">March 2024 &middot; 001 Collection</p>
+    <p class="eyebrow">RugDrop, Inc. Marketing &middot; 2024</p>
+    <h1 class="rd-title"><strong>Rugdrop, Inc.</strong> 001 Collection. March 2024.</h1>
+    <p class="lead">Campaign assets for RugDrop's 001 Collection.</p>
 
-    <p class="lead">Campaign assets for RugDrop&rsquo;s 001 Collection.</p>
+    <div class="frame">
+      <img src="images/rugdrop-marketing/hero-three-rugs.jpg" alt="Three RugDrop rugs stacked on a sage backdrop">
+    </div>
 
-    <h2>Model Photoshoot</h2>
-    <div class="media-frame wide" aria-hidden="true"><span>Model photoshoot</span></div>
+    <h2 class="section-title">Model Photoshoot</h2>
+    <div class="grid grid-3">
+      <div class="tile tall"><img src="images/rugdrop-marketing/model-hand.jpg" alt="Hand resting on a green and cream RugDrop rug"></div>
+      <div class="tile tall"><img src="images/rugdrop-marketing/model-necklace.jpg" alt="Model wearing layered beaded necklaces"></div>
+      <div class="tile tall"><img src="images/rugdrop-marketing/model-street.jpg" alt="Model standing on a RugDrop rug against a brick wall"></div>
+    </div>
 
-    <h2>Product Images</h2>
-    <div class="media-frame wide" aria-hidden="true"><span>Product images</span></div>
+    <h2 class="section-title">Product Images</h2>
+    <div class="grid grid-3">
+      <div class="tile square"><img src="images/rugdrop-marketing/product-orange.jpg" alt="Green and cream RugDrop rug on an orange background"></div>
+      <div class="tile square"><img src="images/rugdrop-marketing/product-teal.jpg" alt="Red and pink RugDrop rug on a teal background"></div>
+      <div class="tile square"><img src="images/rugdrop-marketing/product-pink.jpg" alt="Grey and cream RugDrop rug on a pink background"></div>
+    </div>
 
-    <h2>Campaign Posters</h2>
-    <div class="media-frame wide" aria-hidden="true"><span>Campaign posters</span></div>
+    <h2 class="section-title">Campaign Posters</h2>
+    <div class="grid grid-3">
+      <div class="tile portrait"><img src="images/rugdrop-marketing/poster-90s.jpg" alt="Poster: The 90s called. They want their rugs back."></div>
+      <div class="tile portrait"><img src="images/rugdrop-marketing/poster-hand.jpg" alt="Poster: Can you handle this? with a red rug and sculptural hand"></div>
+      <div class="tile portrait"><img src="images/rugdrop-marketing/poster-any-rug.jpg" alt="Poster: Any size, any shape, any rug"></div>
+    </div>
 
-    <h2>Media Content</h2>
-    <div class="media-frame wide" aria-hidden="true"><span>Media content</span></div>
+    <h2 class="section-title">Media Content</h2>
+    <div class="grid grid-2">
+      <div class="tile mixed"><img src="images/rugdrop-marketing/logo-peach.jpg" alt="RugDrop logo with floral rug motifs on peach"></div>
+      <div class="tile mixed"><img src="images/rugdrop-marketing/street-bw.jpg" alt="Black and white city street with a RugDrop rug figure"></div>
+    </div>
 
-    <h2>Credits</h2>
-    <ul class="team">
-      <li><strong>Photo credits:</strong> Dylan Morgan, Mochi Robinson, Feed the Beast</li>
-      <li><strong>Model:</strong> Kaleigh Quinnan</li>
-    </ul>
+    <div class="bleed">
+      <img src="images/rugdrop-marketing/rug-green-close.jpg" alt="Close-up of a green and cream RugDrop rug">
+    </div>
+
+    <div class="grid grid-3" style="margin-top: 56px;">
+      <div class="tile square"><img src="images/rugdrop-marketing/collage-earth.jpg" alt="Collage of RugDrop rug details over repeating 001 Earth text"></div>
+      <div class="tile square"><img src="images/rugdrop-marketing/collage-blue-frames.jpg" alt="Repeating RugDrop pattern with blue framed photos"></div>
+      <div class="tile square"><img src="images/rugdrop-marketing/collage-astronaut.jpg" alt="Red RugDrop rug with an astronaut, RugDrop and #001 Collection"></div>
+    </div>
+    <div class="grid grid-3">
+      <div class="tile square"><img src="images/rugdrop-marketing/collage-pattern.jpg" alt="Repeating pattern of red RugDrop rugs"></div>
+      <div class="tile square"><img src="images/rugdrop-marketing/collage-hands.jpg" alt="Hands reaching across a RugDrop rug"></div>
+      <div class="tile square"><img src="images/rugdrop-marketing/collage-succulents.jpg" alt="RugDrop wordmark spelled in stones among succulents"></div>
+    </div>
+
+    <h2 class="section-title">Founders</h2>
+    <div class="founders">
+      <div class="tile"><img src="images/rugdrop-marketing/founder-beanie.jpg" alt="Founder in a RugDrop beanie looking down"></div>
+      <div class="tile"><img src="images/rugdrop-marketing/founders-wall.jpg" alt="Two founders standing beside a green RugDrop rug against a brick wall"></div>
+      <div class="tile"><img src="images/rugdrop-marketing/founders-loft.jpg" alt="Two founders seated in a loft beside a green RugDrop rug"></div>
+    </div>
+
+    <div class="credits">
+      <p>Photo Credits: Dylan Morgan, Mochi Robinson, Feed the Beast</p>
+      <p>Model: Kaleigh Quinnan</p>
+    </div>
+
+    <footer class="rd-footer">
+      <a href="index.html#work">Back to all work</a>
+      <p style="margin: 18px auto 0; font-size: .9rem;">&copy; 2026 Chris Greer</p>
+    </footer>
   </main>
-
-  <footer class="site-footer">
-    <p><a href="index.html#work">Back to all work</a> &middot; &copy; 2026 Chris Greer</p>
-  </footer>
 
 </body>
 </html>
