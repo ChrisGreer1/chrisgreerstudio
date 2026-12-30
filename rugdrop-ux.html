@@ -34,14 +34,12 @@
     .rd-hero { display: grid; grid-template-columns: 1.6fr 1fr; gap: clamp(24px, 4vw, 64px); align-items: center; padding: clamp(40px, 7vw, 96px) 0 48px; position: relative; }
     .rd-hero h1 { font-family: var(--rd-body); font-size: clamp(1.7rem, 3vw, 2.6rem); color: var(--rd-sage); font-weight: 500; line-height: 1.25; letter-spacing: -0.01em; max-width: 26ch; }
     .rd-hero h1 em { font-style: normal; font-weight: 700; color: var(--rd-ink); }
-    .sticker { background: var(--rd-cream); border: 3px solid var(--rd-ink); border-radius: 28px; padding: 28px; transform: rotate(-4deg); box-shadow: 12px 12px 0 var(--rd-ink); }
+    .sticker { background: var(--rd-cream); border: 3px solid var(--rd-ink); border-radius: 28px; padding: 28px; box-shadow: 12px 12px 0 var(--rd-ink); }
     .sticker img { width: 100%; height: auto; display: block; }
 
     /* Frames */
     .frame { border: 3px solid var(--rd-ink); border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 12px 12px 0 var(--rd-ink); margin: 28px 0 56px; }
     .frame img { display: block; width: 100%; height: auto; }
-    .frame.tilt-l { transform: rotate(-1deg); }
-    .frame.tilt-r { transform: rotate(1deg); }
     .hero-frame { margin-top: 0; }
 
     /* Facts */
@@ -85,7 +83,8 @@
     .ba-card.after h3 { color: var(--rd-ink); }
 
     /* Shopify dark band */
-    .dark { background: var(--rd-ink); color: var(--rd-cream); border-radius: 36px; padding: clamp(40px, 6vw, 96px) clamp(24px, 5vw, 80px); margin: 40px 0 80px; }
+    .dark { width: 100vw; margin: 40px calc(50% - 50vw) 80px; background: var(--rd-ink); color: var(--rd-cream); padding: clamp(56px, 7vw, 96px) 0; }
+    .dark-inner { padding-bottom: 0; }
     .dark .block-head h2, .dark .num { color: var(--rd-mint); }
     .dark .num { -webkit-text-stroke: 2px var(--rd-mint); }
     .dark .frame { background: var(--rd-cream); border-color: var(--rd-cream); box-shadow: 12px 12px 0 var(--rd-sage); }
@@ -140,7 +139,7 @@
       </div>
     </section>
 
-    <div class="frame hero-frame tilt-r">
+    <div class="frame hero-frame">
       <img src="images/rugdrop/collection-hero.png" alt="RugDrop website hero: The #001 Collection is here!">
     </div>
 
@@ -179,7 +178,7 @@
       </div>
       <div class="block-body">
         <p>We began utilizing the double-diamond framework by conducting brand identity research with Jackson and me, the two co-founders of RUGDROP, to ensure all parties were aligned on the creative direction. After completing a full brand identity survey, we landed on the following mission statement and company values:</p>
-        <div class="frame tilt-l">
+        <div class="frame">
           <img src="images/rugdrop/brand-strategy.png" alt="RugDrop mission statement and company values">
         </div>
       </div>
@@ -192,7 +191,7 @@
       </div>
       <div class="block-body">
         <p>After conducting our brand identity research, the team was able to use convergent thinking to define a proto-persona that served as a touchpoint during the design process.</p>
-        <div class="frame tilt-r">
+        <div class="frame">
           <img src="images/rugdrop/persona.png" alt="Proto-persona: Joshua Finch, The Committed Curator">
         </div>
       </div>
@@ -232,7 +231,7 @@
       </div>
     </section>
 
-    <section class="dark">
+    <div class="dark"><div class="rd dark-inner">
       <div class="block" style="margin-bottom: 0;">
         <div class="block-head">
           <span class="num">05</span>
@@ -272,7 +271,7 @@
           </div>
         </div>
       </div>
-    </section>
+    </div></div>
 
     <footer class="rd-footer">
       <a href="index.html#work">Back to all work</a>
