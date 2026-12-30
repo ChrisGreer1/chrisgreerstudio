@@ -34,28 +34,19 @@
     .hero-img img { display: block; width: 100%; height: auto; border-radius: 12px; }
 
     /* Sections */
-    .rd-section { margin: 0 0 44px; padding: 0; max-width: none; }
-    .section-head { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+    .rd-section { margin: 0 0 56px; padding: 0; max-width: none; }
+    .section-head { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; }
     .tag { font-weight: 700; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; background: var(--rd-mint); border: 2px solid var(--rd-ink); border-radius: 999px; padding: 6px 12px; white-space: nowrap; }
     .section-title { font-family: var(--rd-display); font-weight: 600; color: var(--rd-sage); font-size: clamp(2rem, 3.4vw, 3rem); line-height: 1; letter-spacing: -0.01em; margin: 0; }
-    .sub { font-family: var(--rd-display); font-weight: 600; font-size: 1.4rem; color: var(--rd-ink); margin: 28px 0 14px; }
 
-    /* Photo grid: uniform cards, every image shown whole (contain), no gaps */
-    .masonry { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-    .masonry > figure { margin: 0; aspect-ratio: 4 / 5; border: 3px solid var(--rd-ink); border-radius: 18px; overflow: hidden; box-shadow: 8px 8px 0 var(--rd-ink); background: var(--rd-mint); display: flex; align-items: center; justify-content: center; padding: 10px; }
-    .masonry > figure:nth-child(3n+2) { background: #fff; }
-    .masonry > figure:nth-child(3n) { background: #DCE9D2; }
-    .masonry img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 10px; }
-
-    /* Square grid (product shots) */
-    .squares { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .squares figure { margin: 0; border: 3px solid var(--rd-ink); border-radius: 18px; overflow: hidden; box-shadow: 8px 8px 0 var(--rd-ink); aspect-ratio: 1 / 1; }
-    .squares img { display: block; width: 100%; height: 100%; object-fit: cover; }
-
-    /* Founders: same grid as the photo sections */
-    .founders { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-    .founders figure { margin: 0; aspect-ratio: 4 / 5; border: 3px solid var(--rd-ink); border-radius: 18px; overflow: hidden; box-shadow: 8px 8px 0 var(--rd-ink); background: var(--rd-sage); }
-    .founders img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    /* Justified rows (Adobe-style): each photo keeps its own shape,
+       rows fill the full width, all images in a row share one height. */
+    .rows { display: flex; flex-direction: column; gap: 12px; }
+    .row { display: flex; gap: 12px; }
+    .row > figure { position: relative; margin: 0; flex: var(--r) 1 0; aspect-ratio: var(--r); border-radius: 10px; overflow: hidden; background: var(--rd-mint); }
+    .row > figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+    .row > figure.sage { background: var(--rd-sage); }
+    .row > figure.white { background: #fff; }
 
     .credits { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 56px 0 0; }
     .credits span { border: 2px solid var(--rd-ink); border-radius: 999px; background: #fff; padding: 10px 18px; font-weight: 500; }
@@ -65,13 +56,10 @@
 
     @media (max-width: 1000px) {
       .hero { grid-template-columns: 1fr; }
-      .masonry { grid-template-columns: repeat(2, 1fr); }
-      .founders { grid-template-columns: repeat(2, 1fr); }
     }
-    @media (max-width: 600px) {
-      .masonry, .founders { grid-template-columns: 1fr; }
-      .squares { grid-template-columns: 1fr 1fr; }
-      .masonry > figure, .squares figure, .founders figure, .hero-img { box-shadow: 6px 6px 0 var(--rd-ink); }
+    @media (max-width: 640px) {
+      .row { flex-direction: column; }
+      .row > figure { flex: none; width: 100%; }
     }
   </style>
 </head>
@@ -103,52 +91,66 @@
 
     <section class="rd-section">
       <div class="section-head"><span class="tag">01</span><h2 class="section-title">Model Photoshoot</h2></div>
-      <div class="masonry">
-        <figure><img src="images/rugdrop-marketing/model-hand.jpg" alt="Hand resting on a green and cream RugDrop rug"></figure>
-        <figure><img src="images/rugdrop-marketing/model-necklace.jpg" alt="Model wearing layered beaded necklaces"></figure>
-        <figure><img src="images/rugdrop-marketing/model-street.jpg" alt="Model standing on a RugDrop rug against a brick wall"></figure>
+      <div class="rows">
+        <div class="row">
+          <figure style="--r:0.669"><img src="images/rugdrop-marketing/model-hand.jpg" alt="Hand resting on a green and cream RugDrop rug"></figure>
+          <figure style="--r:0.669" class="white"><img src="images/rugdrop-marketing/model-necklace.jpg" alt="Model wearing layered beaded necklaces"></figure>
+          <figure style="--r:0.669"><img src="images/rugdrop-marketing/model-street.jpg" alt="Model standing on a RugDrop rug against a brick wall"></figure>
+        </div>
       </div>
     </section>
 
     <section class="rd-section">
       <div class="section-head"><span class="tag">02</span><h2 class="section-title">Product Images</h2></div>
-      <div class="squares">
-        <figure><img src="images/rugdrop-marketing/product-orange.jpg" alt="Green and cream RugDrop rug on an orange background"></figure>
-        <figure><img src="images/rugdrop-marketing/product-teal.jpg" alt="Red and pink RugDrop rug on a teal background"></figure>
-        <figure><img src="images/rugdrop-marketing/product-pink.jpg" alt="Grey and cream RugDrop rug on a pink background"></figure>
+      <div class="rows">
+        <div class="row">
+          <figure style="--r:0.8"><img src="images/rugdrop-marketing/product-orange.jpg" alt="Green and cream RugDrop rug on an orange background"></figure>
+          <figure style="--r:0.8" class="white"><img src="images/rugdrop-marketing/product-teal.jpg" alt="Red and pink RugDrop rug on a teal background"></figure>
+          <figure style="--r:0.8"><img src="images/rugdrop-marketing/product-pink.jpg" alt="Grey and cream RugDrop rug on a pink background"></figure>
+        </div>
       </div>
     </section>
 
     <section class="rd-section">
       <div class="section-head"><span class="tag">03</span><h2 class="section-title">Campaign Posters</h2></div>
-      <div class="masonry">
-        <figure><img src="images/rugdrop-marketing/poster-90s.jpg" alt="Poster: The 90s called. They want their rugs back."></figure>
-        <figure><img src="images/rugdrop-marketing/poster-hand.jpg" alt="Poster: Can you handle this? with a red rug and sculptural hand"></figure>
-        <figure><img src="images/rugdrop-marketing/poster-any-rug.jpg" alt="Poster: Any size, any shape, any rug"></figure>
+      <div class="rows">
+        <div class="row">
+          <figure style="--r:0.667"><img src="images/rugdrop-marketing/poster-90s.jpg" alt="Poster: The 90s called. They want their rugs back."></figure>
+          <figure style="--r:0.667" class="sage"><img src="images/rugdrop-marketing/poster-hand.jpg" alt="Poster: Can you handle this? with a red rug and sculptural hand"></figure>
+          <figure style="--r:0.667"><img src="images/rugdrop-marketing/poster-any-rug.jpg" alt="Poster: Any size, any shape, any rug"></figure>
+        </div>
       </div>
     </section>
 
     <section class="rd-section">
       <div class="section-head"><span class="tag">04</span><h2 class="section-title">Media Content</h2></div>
-      <div class="masonry">
-        <figure><img src="images/rugdrop-marketing/logo-peach.jpg" alt="RugDrop logo with floral rug motifs on peach"></figure>
-        <figure><img src="images/rugdrop-marketing/street-bw.jpg" alt="Black and white city street with a RugDrop rug figure"></figure>
-        <figure><img src="images/rugdrop-marketing/rug-green-close.jpg" alt="Close-up of a green and cream RugDrop rug"></figure>
-        <figure><img src="images/rugdrop-marketing/collage-earth.jpg" alt="Collage of RugDrop rug details over repeating 001 Earth text"></figure>
-        <figure><img src="images/rugdrop-marketing/collage-blue-frames.jpg" alt="Repeating RugDrop pattern with blue framed photos"></figure>
-        <figure><img src="images/rugdrop-marketing/collage-astronaut.jpg" alt="Red RugDrop rug with an astronaut, RugDrop and #001 Collection"></figure>
-        <figure><img src="images/rugdrop-marketing/collage-pattern.jpg" alt="Repeating pattern of red RugDrop rugs"></figure>
-        <figure><img src="images/rugdrop-marketing/collage-hands.jpg" alt="Hands reaching across a RugDrop rug"></figure>
-        <figure><img src="images/rugdrop-marketing/collage-succulents.jpg" alt="RugDrop wordmark spelled in stones among succulents"></figure>
+      <div class="rows">
+        <div class="row">
+          <figure style="--r:0.8"><img src="images/rugdrop-marketing/logo-peach.jpg" alt="RugDrop logo with floral rug motifs on peach"></figure>
+          <figure style="--r:0.695"><img src="images/rugdrop-marketing/street-bw.jpg" alt="Black and white city street with a RugDrop rug figure"></figure>
+          <figure style="--r:1.2"><img src="images/rugdrop-marketing/rug-green-close.jpg" alt="Close-up of a green and cream RugDrop rug"></figure>
+        </div>
+        <div class="row">
+          <figure style="--r:0.773"><img src="images/rugdrop-marketing/collage-earth.jpg" alt="Collage of RugDrop rug details over repeating 001 Earth text"></figure>
+          <figure style="--r:0.562" class="white"><img src="images/rugdrop-marketing/collage-blue-frames.jpg" alt="Repeating RugDrop pattern with blue framed photos"></figure>
+          <figure style="--r:0.8"><img src="images/rugdrop-marketing/collage-astronaut.jpg" alt="Red RugDrop rug with an astronaut, RugDrop and #001 Collection"></figure>
+        </div>
+        <div class="row">
+          <figure style="--r:0.562"><img src="images/rugdrop-marketing/collage-pattern.jpg" alt="Repeating pattern of red RugDrop rugs"></figure>
+          <figure style="--r:0.695" class="sage"><img src="images/rugdrop-marketing/collage-hands.jpg" alt="Hands reaching across a RugDrop rug"></figure>
+          <figure style="--r:0.601"><img src="images/rugdrop-marketing/collage-succulents.jpg" alt="RugDrop wordmark spelled in stones among succulents"></figure>
+        </div>
       </div>
     </section>
 
     <section class="rd-section">
       <div class="section-head"><span class="tag">05</span><h2 class="section-title">Founders</h2></div>
-      <div class="founders">
-        <figure><img src="images/rugdrop-marketing/founder-beanie.jpg" alt="Founder in a RugDrop beanie looking down"></figure>
-        <figure><img src="images/rugdrop-marketing/founders-wall.jpg" alt="Two founders standing beside a green RugDrop rug against a brick wall"></figure>
-        <figure><img src="images/rugdrop-marketing/founders-loft.jpg" alt="Two founders seated in a loft beside a green RugDrop rug"></figure>
+      <div class="rows">
+        <div class="row">
+          <figure style="--r:0.669"><img src="images/rugdrop-marketing/founder-beanie.jpg" alt="Founder in a RugDrop beanie looking down"></figure>
+          <figure style="--r:0.669" class="white"><img src="images/rugdrop-marketing/founders-wall.jpg" alt="Two founders standing beside a green RugDrop rug against a brick wall"></figure>
+          <figure style="--r:0.798"><img src="images/rugdrop-marketing/founders-loft.jpg" alt="Two founders seated in a loft beside a green RugDrop rug"></figure>
+        </div>
       </div>
     </section>
 
