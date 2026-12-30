@@ -113,35 +113,55 @@ h3 { font-size: 1.25rem; }
 .button:hover { background: var(--accent); }
 
 /* Work grid */
+/* Work: wide, airy two-column grid of square tiles, like the Adobe portfolio */
+.work {
+  max-width: 1280px;
+  padding: 3rem 1.5rem 5rem;
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 3.5rem 2.5rem;
+  gap: 4rem 2rem;
 }
 
 @media (max-width: 640px) {
-  .grid { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: 1fr; gap: 3rem; }
 }
 
-/* Every thumbnail sits in the same 4:3 box; the full image shows inside it */
+/* Every tile is the same square; the image fills it edge to edge */
 .card-thumb {
   display: block;
-  aspect-ratio: 4 / 3;
-  background: var(--panel);
-  border-radius: 4px;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
-  margin-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  background: #ece9e2;
 }
 
 .card-image {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  transition: transform 0.3s ease;
+  object-fit: cover;
+  transition: transform 0.6s ease;
 }
 
 .card-thumb:hover .card-image { transform: scale(1.03); }
+
+.card h3 {
+  font-size: 1.5rem;
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+
+.card-year {
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--muted);
+  margin: 0.15rem 0 0.9rem;
+}
+
+.card p:not(.card-year) { max-width: 46ch; }
 
 .card p { color: var(--muted); margin: 0; }
 
