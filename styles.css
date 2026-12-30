@@ -295,3 +295,6 @@ h3 { font-size: 1.25rem; }
 
 /* Slow Dance cover: show the full 4:5 book cover */
 .slow-dance-thumb { aspect-ratio: 4 / 5; width: 100%; object-fit: cover; }
+
+/* Slow Dance page cover */
+.book-cover { display: block; width: 100%; max-width: 420px; aspect-ratio: 4 / 5; object-fit: cover; margin: 0 0 2.5rem; }
