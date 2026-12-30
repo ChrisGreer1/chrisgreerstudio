@@ -40,21 +40,22 @@
     .section-title { font-family: var(--rd-display); font-weight: 600; color: var(--rd-sage); font-size: clamp(2rem, 3.4vw, 3rem); line-height: 1; letter-spacing: -0.01em; margin: 0; }
     .sub { font-family: var(--rd-display); font-weight: 600; font-size: 1.4rem; color: var(--rd-ink); margin: 28px 0 14px; }
 
-    /* Masonry: natural proportions, nothing cropped */
-    .masonry { columns: 3; column-gap: 20px; }
-    .masonry > figure { break-inside: avoid; margin: 0 0 20px; border: 3px solid var(--rd-ink); border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 8px 8px 0 var(--rd-ink); }
-    .masonry img { display: block; width: 100%; height: auto; }
-    .masonry.two { columns: 2; }
+    /* Photo grid: uniform cards, every image shown whole (contain), no gaps */
+    .masonry { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .masonry > figure { margin: 0; aspect-ratio: 4 / 5; border: 3px solid var(--rd-ink); border-radius: 18px; overflow: hidden; box-shadow: 8px 8px 0 var(--rd-ink); background: var(--rd-mint); display: flex; align-items: center; justify-content: center; padding: 10px; }
+    .masonry > figure:nth-child(3n+2) { background: #fff; }
+    .masonry > figure:nth-child(3n) { background: #DCE9D2; }
+    .masonry img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 10px; }
 
     /* Square grid (product shots) */
     .squares { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
     .squares figure { margin: 0; border: 3px solid var(--rd-ink); border-radius: 18px; overflow: hidden; box-shadow: 8px 8px 0 var(--rd-ink); aspect-ratio: 1 / 1; }
     .squares img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
-    /* Founders: staggered */
-    .founders { columns: 3; column-gap: 20px; }
-    .founders figure { break-inside: avoid; margin: 0 0 20px; border: 3px solid var(--rd-ink); border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 8px 8px 0 var(--rd-ink); }
-    .founders img { display: block; width: 100%; height: auto; }
+    /* Founders: same grid as the photo sections */
+    .founders { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .founders figure { margin: 0; aspect-ratio: 4 / 5; border: 3px solid var(--rd-ink); border-radius: 18px; overflow: hidden; box-shadow: 8px 8px 0 var(--rd-ink); background: var(--rd-sage); }
+    .founders img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
     .credits { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 56px 0 0; }
     .credits span { border: 2px solid var(--rd-ink); border-radius: 999px; background: #fff; padding: 10px 18px; font-weight: 500; }
@@ -64,11 +65,11 @@
 
     @media (max-width: 1000px) {
       .hero { grid-template-columns: 1fr; }
-      .masonry { columns: 2; }
-      .founders { columns: 2; }
+      .masonry { grid-template-columns: repeat(2, 1fr); }
+      .founders { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 600px) {
-      .masonry, .masonry.two, .founders { columns: 1; }
+      .masonry, .founders { grid-template-columns: 1fr; }
       .squares { grid-template-columns: 1fr 1fr; }
       .masonry > figure, .squares figure, .founders figure, .hero-img { box-shadow: 6px 6px 0 var(--rd-ink); }
     }
