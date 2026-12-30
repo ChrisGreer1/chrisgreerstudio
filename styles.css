@@ -286,3 +286,9 @@ h3 { font-size: 1.25rem; }
   .author { grid-template-columns: 1fr; }
   .author-photo { max-width: 240px; }
 }
+
+/* Newsletter block on the home page */
+.newsletter-card { display: grid; grid-template-columns: minmax(180px, 280px) 1fr; gap: 2rem; align-items: start; color: inherit; text-decoration: none; }
+.newsletter-thumb { aspect-ratio: 1 / 1; width: 100%; background: #e6e6e6; }
+.newsletter-card h3 { margin-top: 0; }
+@media (max-width: 640px) { .newsletter-card { grid-template-columns: 1fr; } }
