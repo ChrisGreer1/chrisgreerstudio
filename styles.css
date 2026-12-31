@@ -369,13 +369,19 @@ h3 { font-size: 1.25rem; }
 .carousel-bar button { background: none; border: 1px solid currentColor; font: inherit; width: 2.25rem; height: 2.25rem; cursor: pointer; }
 .carousel-bar .counter { opacity: .7; }
 
-/* Newsletter sign-up box */
-.signup-section { padding-top: 0; }
-.signup-box {
-  border: 1px solid var(--ink);
-  padding: 3rem 2rem;
-  text-align: center;
-  margin: 0 0 3rem;
+/* Newsletter sign-up strip: full width, thin */
+.signup-strip {
+  width: 100vw;
+  margin: 3rem calc(50% - 50vw);
+  padding: 1.1rem clamp(1.25rem, 4vw, 3rem);
+  background: var(--panel);
+  border-top: 1px solid #e4e1d9;
+  border-bottom: 1px solid #e4e1d9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
 }
-.signup-box h2 { font-size: 1.9rem; margin-bottom: 0.5rem; }
-.signup-box p { color: var(--muted); margin: 0 0 1.5rem; }
+.signup-strip p { margin: 0; color: var(--ink); }
+.signup-strip .button { padding: 0.55rem 1.1rem; }
