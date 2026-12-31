@@ -507,3 +507,16 @@ h3 { font-size: 1.25rem; }
   .grid { gap: 2.25rem; }
   .card-thumb { margin-bottom: 1.1rem; }
 }
+
+/* Phone layout: tighter spacing so the homepage reads as one piece */
+@media (max-width: 640px) {
+  .hero { padding: 2.5rem 1.25rem 1.5rem; }
+  .work { padding: 1.5rem 1.25rem 2.5rem; }
+  .work h2 { margin-bottom: 1.25rem; }
+  .grid { gap: 2.25rem; }
+  .card-thumb { margin-bottom: 1rem; }
+  .card h3 { font-size: 1.4rem; }
+  .connect .signup-strip,
+  .connect .contact { padding: 2.5rem 1.5rem; }
+  .connect .contact h2 { margin-bottom: 0.5rem; }
+}
