@@ -150,7 +150,27 @@ h3 { font-size: 1.25rem; }
   transition: transform 0.6s ease;
 }
 
-.card-thumb:hover .card-image { transform: scale(1.03); }
+/* Greyscale at rest; colour comes back on hover or keyboard focus */
+.card-image {
+  filter: grayscale(1);
+  transition: filter 0.6s ease, transform 0.6s ease;
+}
+
+.card-thumb:hover .card-image,
+.card-thumb:focus-visible .card-image {
+  filter: grayscale(0);
+  transform: scale(1.03);
+}
+
+.card-thumb:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+/* Touch screens have no hover, so tiles stay in colour there */
+@media (hover: none) {
+  .card-image { filter: none; }
+}
 
 .card h3 {
   font-size: 1.5rem;
