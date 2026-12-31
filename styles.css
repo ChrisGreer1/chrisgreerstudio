@@ -510,7 +510,16 @@ h3 { font-size: 1.25rem; }
 
 /* Phone layout: tighter spacing so the homepage reads as one piece */
 @media (max-width: 640px) {
-  .hero { padding: 2.5rem 1.25rem 1.5rem; }
+  /* Phones: hide the name block; the header already shows it. The h1 stays for screen readers. */
+  .hero {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    padding: 0;
+    margin: 0;
+  }
   .work { padding: 1.5rem 1.25rem 2.5rem; }
   .work h2 { margin-bottom: 1.25rem; }
   .grid { gap: 2.25rem; }
