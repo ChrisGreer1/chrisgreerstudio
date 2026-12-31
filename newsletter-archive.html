@@ -43,9 +43,15 @@
     <h1>5-Bullet Friday Archive</h1>
     <p class="intro">Every issue since January 2025, newest first. Each week lists its sections, with links where an issue included one. Quotes are shortened.</p>
     <aside class="signup-strip">
-      <p>Get the newsletter in your inbox every week.</p>
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfV-PAdI5iHZTjDo5sYVY84hsPgasCvLuWfJqw4e_OTZt5ETw/viewform" class="button" target="_blank" rel="noopener">Sign up</a>
-    </aside>
+  <p>Get the newsletter in your inbox every week.</p>
+  <form class="signup-form" action="https://docs.google.com/forms/d/e/1FAIpQLSfV-PAdI5iHZTjDo5sYVY84hsPgasCvLuWfJqw4e_OTZt5ETw/formResponse" method="POST" target="signup-frame">
+    <input type="text" name="entry.2005620554" placeholder="Name" required aria-label="Name">
+    <input type="email" name="entry.1045781291" placeholder="Email" required aria-label="Email">
+    <button type="submit" class="button">Sign up</button>
+  </form>
+  <p class="signup-thanks" hidden>Thanks, you're on the list.</p>
+  <iframe name="signup-frame" title="Sign-up response" hidden></iframe>
+</aside>
     <input class="archive-search" type="search" placeholder="Filter by title, artist, author or section" aria-label="Filter the archive">
     <details class="year" open><summary><h2>2026 <span class="count">41 issues</span></h2></summary>
 <article class="week" data-text="2026-11-06"><h3><time datetime="2026-11-06">November 6, 2026</time></h3><ul>
@@ -601,6 +607,14 @@
       document.querySelectorAll('article.week').forEach(w => {
         const match = !term || w.textContent.toLowerCase().includes(term);
         w.classList.toggle('hidden', !match);
+      });
+    });
+  </script>
+  <script>
+    document.querySelectorAll('.signup-form').forEach(function (f) {
+      f.addEventListener('submit', function () {
+        f.hidden = true;
+        f.parentElement.querySelector('.signup-thanks').hidden = false;
       });
     });
   </script>

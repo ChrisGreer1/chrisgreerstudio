@@ -83,7 +83,13 @@
 
     <aside class="signup-strip">
   <p>Get the newsletter in your inbox every week.</p>
-  <a href="https://docs.google.com/forms/d/e/1FAIpQLSfV-PAdI5iHZTjDo5sYVY84hsPgasCvLuWfJqw4e_OTZt5ETw/viewform" class="button" target="_blank" rel="noopener">Sign up</a>
+  <form class="signup-form" action="https://docs.google.com/forms/d/e/1FAIpQLSfV-PAdI5iHZTjDo5sYVY84hsPgasCvLuWfJqw4e_OTZt5ETw/formResponse" method="POST" target="signup-frame">
+    <input type="text" name="entry.2005620554" placeholder="Name" required aria-label="Name">
+    <input type="email" name="entry.1045781291" placeholder="Email" required aria-label="Email">
+    <button type="submit" class="button">Sign up</button>
+  </form>
+  <p class="signup-thanks" hidden>Thanks, you're on the list.</p>
+  <iframe name="signup-frame" title="Sign-up response" hidden></iframe>
 </aside>
 
     <section id="contact" class="contact">
@@ -99,5 +105,13 @@
     <p>&copy; 2026 Chris Greer</p>
   </footer>
 
+  <script>
+    document.querySelectorAll('.signup-form').forEach(function (f) {
+      f.addEventListener('submit', function () {
+        f.hidden = true;
+        f.parentElement.querySelector('.signup-thanks').hidden = false;
+      });
+    });
+  </script>
 </body>
 </html>
