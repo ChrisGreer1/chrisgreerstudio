@@ -497,3 +497,13 @@ h3 { font-size: 1.25rem; }
   .archive-page .signup-strip { padding: 1.25rem; }
   .archive-page .signup-form { grid-template-columns: 1fr; }
 }
+
+/* Phones: tighter top spacing, everything on one left edge */
+@media (max-width: 640px) {
+  .hero { padding: 2.5rem 1.25rem 0; text-align: left; }
+  .hero h1 { font-size: 2.75rem; }
+  .work { padding: 1.5rem 1.25rem 3rem; }
+  .work h2 { margin-bottom: 1.25rem; }
+  .grid { gap: 2.25rem; }
+  .card-thumb { margin-bottom: 1.1rem; }
+}
