@@ -1,4 +1,5 @@
 /* Click any photo on a project page to open it full size.
+   Swipe left or right to move between photos; tap the photo or the x to close.
    Images that are links (such as the homepage tiles) are left alone. */
 (function () {
   var imgs = Array.prototype.slice.call(document.querySelectorAll('img')).filter(function (img) {
@@ -8,16 +9,13 @@
 
   var css = [
     '.lb { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center;',
-    '  background: rgba(18, 18, 16, 0.94); padding: 3.5rem 4.5rem; }',
+    '  background: rgba(18, 18, 16, 0.96); padding: 1rem; touch-action: pan-y; }',
     '.lb[hidden] { display: none; }',
-    '.lb-fig { margin: 0; display: flex; align-items: center; justify-content: center; max-width: 100%; max-height: 100%; }',
-    '.lb-fig img { display: block; max-width: calc(100vw - 9rem); max-height: calc(100vh - 7rem); width: auto; height: auto; object-fit: contain; }',
-    '.lb button { position: absolute; background: none; border: 0; color: #fff; font: inherit; font-size: 2rem; line-height: 1; cursor: pointer; padding: 0.75rem; opacity: 0.8; }',
-    '.lb button:hover { opacity: 1; }',
-    '.lb-close { top: 0.5rem; right: 0.75rem; }',
-    '.lb-prev { left: 0.5rem; top: 50%; transform: translateY(-50%); }',
-    '.lb-next { right: 0.5rem; top: 50%; transform: translateY(-50%); }',
-    '.lb-count { position: absolute; bottom: 0.9rem; left: 0; right: 0; text-align: center; color: #fff; font-size: 0.85rem; opacity: 0.7; }',
+    '.lb-fig { margin: 0; display: flex; align-items: center; justify-content: center; }',
+    '.lb-fig img { display: block; max-width: calc(100vw - 2rem); max-height: calc(100vh - 4.5rem); width: auto; height: auto; object-fit: contain; user-select: none; -webkit-user-drag: none; }',
+    '.lb-close { position: absolute; top: 0.25rem; right: 0.5rem; background: none; border: 0; color: #fff; font: inherit; font-size: 2.25rem; line-height: 1; cursor: pointer; padding: 0.75rem; opacity: 0.85; }',
+    '.lb-close:hover { opacity: 1; }',
+    '.lb-count { position: absolute; bottom: 1rem; left: 0; right: 0; text-align: center; color: #fff; font-size: 0.85rem; opacity: 0.7; }',
     '.lb-target { cursor: zoom-in; }',
     'body.lb-open { overflow: hidden; }'
   ].join('\n');
@@ -33,9 +31,7 @@
   box.setAttribute('aria-label', 'Photo viewer');
   box.innerHTML =
     '<button type="button" class="lb-close" aria-label="Close">&times;</button>' +
-    '<button type="button" class="lb-prev" aria-label="Previous photo">&larr;</button>' +
     '<figure class="lb-fig"><img alt=""></figure>' +
-    '<button type="button" class="lb-next" aria-label="Next photo">&rarr;</button>' +
     '<span class="lb-count"></span>';
   document.body.appendChild(box);
 
@@ -65,13 +61,29 @@
     img.addEventListener('click', function () { show(i); });
   });
 
+  // Tap the photo itself or the empty area around it to close
   box.addEventListener('click', function (e) {
-    if (e.target === box || e.target.classList.contains('lb-fig')) close();
+    if (e.target === box || e.target.classList.contains('lb-fig') || e.target === big) close();
   });
   box.querySelector('.lb-close').addEventListener('click', close);
-  box.querySelector('.lb-prev').addEventListener('click', function (e) { e.stopPropagation(); step(-1); });
-  box.querySelector('.lb-next').addEventListener('click', function (e) { e.stopPropagation(); step(1); });
 
+  // Swipe to move between photos
+  var startX = null, startY = null;
+  box.addEventListener('touchstart', function (e) {
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+  }, { passive: true });
+  box.addEventListener('touchend', function (e) {
+    if (startX === null) return;
+    var dx = e.changedTouches[0].clientX - startX;
+    var dy = e.changedTouches[0].clientY - startY;
+    startX = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+      step(dx < 0 ? 1 : -1);
+    }
+  }, { passive: true });
+
+  // Keyboard: arrows move, Escape closes
   document.addEventListener('keydown', function (e) {
     if (box.hidden) return;
     if (e.key === 'Escape') close();
