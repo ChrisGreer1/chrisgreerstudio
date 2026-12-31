@@ -441,3 +441,59 @@ h3 { font-size: 1.25rem; }
 @media (max-width: 800px) {
   .connect { grid-template-columns: 1fr; }
 }
+
+/* Archive sign-up: greyscale, one clean row on desktop, stacked on phones */
+.archive-page .signup-strip {
+  width: 100%;
+  margin: 0 0 3rem;
+  padding: 1.75rem 2rem;
+  background: #F3F3F1;
+  border: 1px solid #dcdcd8;
+  display: block;
+}
+.archive-page .signup-strip p {
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #1d1d1f;
+  margin: 0 0 1rem;
+  max-width: none;
+}
+.archive-page .signup-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 0.5rem;
+  align-items: stretch;
+  margin: 0;
+}
+.archive-page .signup-form input {
+  width: 100%;
+  min-width: 0;
+  height: 2.75rem;
+  padding: 0 0.85rem;
+  border: 1px solid #c9c9c4;
+  border-radius: 0;
+  background: #fff;
+  color: #1d1d1f;
+  font: inherit;
+  font-size: 0.95rem;
+}
+.archive-page .signup-form input:focus { outline: 2px solid #1d1d1f; outline-offset: -1px; }
+.archive-page .signup-form button {
+  height: 2.75rem;
+  padding: 0 1.75rem;
+  border: 0;
+  border-radius: 0;
+  background: #1d1d1f;
+  color: #fff;
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.archive-page .signup-form button:hover { background: #444; }
+.archive-page .signup-thanks { margin: 0; font-size: 0.95rem; color: #1d1d1f; }
+@media (max-width: 600px) {
+  .archive-page .signup-strip { padding: 1.25rem; }
+  .archive-page .signup-form { grid-template-columns: 1fr; }
+}
